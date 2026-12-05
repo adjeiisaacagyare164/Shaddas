@@ -1,7 +1,8 @@
 from rest_framework import status
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import AllowAny
+from apps.accounts.permissions import IsOwnerOrAdmin
 from .models import HomepageContent
 from .serializers import HomepageContentSerializer
 
@@ -31,7 +32,7 @@ class PublicHomepageContentView(APIView):
 
 
 class OwnerHomepageContentManageView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsOwnerOrAdmin]
 
     def get_content(self):
         content = HomepageContent.objects.first()

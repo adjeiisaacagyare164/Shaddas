@@ -12,6 +12,11 @@ class LoginView(APIView):
         serializer = LoginSerializer(data=request.data)
         if serializer.is_valid():
             user = serializer.validated_data['user']
+            if user.role not in ('owner', 'admin') and not user.is_superuser:
+                return Response(
+                    {'detail': 'This account cannot access the owner dashboard.'},
+                    status=status.HTTP_403_FORBIDDEN,
+                )
             refresh = RefreshToken.for_user(user)
             return Response({
                 'user': UserSerializer(user).data,

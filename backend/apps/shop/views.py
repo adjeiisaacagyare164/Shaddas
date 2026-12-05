@@ -1,7 +1,8 @@
 from rest_framework import status
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import AllowAny
+from apps.accounts.permissions import IsOwnerOrAdmin
 from .models import Shop
 from .serializers import ShopSerializer, PublicShopSerializer
 
@@ -22,7 +23,7 @@ class PublicShopView(APIView):
         return Response(PublicShopSerializer(shop).data, status=status.HTTP_200_OK)
 
 class OwnerShopManageView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsOwnerOrAdmin]
 
     def get_shop(self):
         shop = Shop.objects.first()

@@ -1,8 +1,9 @@
 from rest_framework import status
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.permissions import AllowAny
 from django.db.models import Q
+from apps.accounts.permissions import IsOwnerOrAdmin
 from .models import Category, Product
 from .serializers import (
     CategorySerializer, 
@@ -104,7 +105,7 @@ class PublicProductDetailView(APIView):
 # =======================================================================
 
 class OwnerProductListCreateView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsOwnerOrAdmin]
 
     def get(self, request):
         queryset = Product.objects.all().select_related('category')
@@ -140,7 +141,7 @@ class OwnerProductListCreateView(APIView):
 
 
 class OwnerProductDetailView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsOwnerOrAdmin]
 
     def get_object(self, pk):
         try:
@@ -174,7 +175,7 @@ class OwnerProductDetailView(APIView):
 
 
 class OwnerCategoryListCreateView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsOwnerOrAdmin]
 
     def get(self, request):
         categories = Category.objects.all().order_by('name')
@@ -190,7 +191,7 @@ class OwnerCategoryListCreateView(APIView):
 
 
 class OwnerCategoryDetailView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsOwnerOrAdmin]
 
     def get_object(self, pk):
         try:
@@ -228,7 +229,7 @@ class OwnerCategoryDetailView(APIView):
 
 
 class OwnerDashboardStatsView(APIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsOwnerOrAdmin]
 
     def get(self, request):
         total_products = Product.objects.count()

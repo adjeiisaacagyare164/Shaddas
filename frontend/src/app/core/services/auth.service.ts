@@ -25,22 +25,57 @@ export class AuthService {
       if (error) {
         throw error;
       }
-      await this.setOwnerFromSession(data.session);
-    }).catch(() => this.currentUser.set(null));
+      await this.setUserFromSession(data.session);
+    }).catch(error => {
+      this.currentUser.set(null);
+      console.error('Unable to restore Shaddas dashboard access.', error);
+    });
 
     supabaseClient.auth.onAuthStateChange((_event, session) => {
-      queueMicrotask(() => void this.setOwnerFromSession(session));
+      queueMicrotask(() => {
+        void this.setUserFromSession(session).catch(error => {
+          this.currentUser.set(null);
+          console.error('Unable to verify Shaddas dashboard access.', error);
+        });
+      });
     });
   }
 
-  private async setOwnerFromSession(session: Session | null): Promise<void> {
+  private async setUserFromSession(session: Session | null): Promise<void> {
     if (!session?.user || !supabaseClient) {
       this.currentUser.set(null);
       return;
     }
 
-    const { data, error } = await supabaseClient.from('shops').select('owner_id').limit(1).maybeSingle();
-    if (error || data?.owner_id !== session.user.id) {
+    const { data: shop, error: shopError } = await supabaseClient
+      .from('shops')
+      .select('id, owner_id')
+      .limit(1)
+      .maybeSingle();
+    if (shopError) {
+      throw shopError;
+    }
+
+    let role: 'owner' | 'admin' | null =
+      shop?.owner_id === session.user.id ? 'owner' : null;
+
+    if (!role && shop) {
+      const { data: membership, error: membershipError } = await supabaseClient
+        .from('shop_admins')
+        .select('shop_id')
+        .eq('user_id', session.user.id)
+        .eq('shop_id', shop.id)
+        .limit(1)
+        .maybeSingle();
+      if (membershipError) {
+        throw membershipError;
+      }
+      if (membership) {
+        role = 'admin';
+      }
+    }
+
+    if (!role) {
       this.currentUser.set(null);
       return;
     }
@@ -48,8 +83,10 @@ export class AuthService {
     this.currentUser.set({
       id: session.user.id,
       email: session.user.email ?? '',
-      name: (session.user.user_metadata?.['name'] as string | undefined) ?? session.user.email?.split('@')[0] ?? 'Shop Owner',
-      role: 'owner',
+      name: (session.user.user_metadata?.['name'] as string | undefined)
+        ?? session.user.email?.split('@')[0]
+        ?? (role === 'owner' ? 'Shop Owner' : 'Shop Admin'),
+      role,
       is_active: true,
       created_at: session.user.created_at ?? new Date().toISOString()
     });
@@ -66,10 +103,10 @@ export class AuthService {
         throw error;
       }
 
-      await this.setOwnerFromSession(data.session);
+      await this.setUserFromSession(data.session);
       if (!this.currentUser()) {
         await supabaseClient.auth.signOut();
-        throw new Error('This account is not configured as the Shaddas owner.');
+        throw new Error('This account is not configured as the Shaddas owner or an authorised shop administrator.');
       }
 
       return {
