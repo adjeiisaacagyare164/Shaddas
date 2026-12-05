@@ -5,11 +5,12 @@ import { AuthService } from '../../../core/services/auth.service';
 import { ShopService } from '../../../core/services/shop.service';
 import { ThemeService } from '../../../core/services/theme.service';
 import { ToastComponent } from '../../../shared/components/toast/toast.component';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 
 @Component({
   selector: 'app-owner-layout',
   standalone: true,
-  imports: [CommonModule, RouterModule, ToastComponent],
+  imports: [CommonModule, RouterModule, ToastComponent, IconComponent],
   template: `
     <div class="owner-app-container">
       
@@ -21,7 +22,7 @@ import { ToastComponent } from '../../../shared/components/toast/toast.component
 
         <div class="mobile-brand">
           <div class="logo-mark xs">S</div>
-          <span class="brand-name">{{ shopService.shopInfo().name }} Owner</span>
+          <span class="brand-name">{{ shopService.shopInfo().name }} Workspace</span>
         </div>
 
         <button type="button" class="theme-btn-sm" (click)="themeService.toggleTheme()">
@@ -39,7 +40,7 @@ import { ToastComponent } from '../../../shared/components/toast/toast.component
             <div class="logo-mark sm">S</div>
             <div class="brand-details">
               <span class="brand-title">{{ shopService.shopInfo().name }}</span>
-              <span class="badge-role">Owner Dashboard</span>
+              <span class="badge-role">Store Workspace</span>
             </div>
           </a>
           <button type="button" class="sidebar-close-btn" (click)="closeSidebar()">✕</button>
@@ -120,7 +121,8 @@ import { ToastComponent } from '../../../shared/components/toast/toast.component
               Live Store: <strong>{{ shopService.shopInfo().name }}</strong>
             </span>
             <span class="wa-badge">
-              💬 WhatsApp: {{ shopService.shopInfo().whatsapp_number }}
+              <app-icon name="chat" [size]="16"></app-icon>
+              WhatsApp: {{ shopService.shopInfo().whatsapp_number }}
             </span>
           </div>
 
@@ -177,7 +179,8 @@ import { ToastComponent } from '../../../shared/components/toast/toast.component
 
     /* Sidebar */
     .owner-sidebar {
-      width: 260px;
+      width: 272px;
+      flex: 0 0 272px;
       background: var(--bg-surface);
       border-right: 1px solid var(--border-subtle);
       display: flex;
@@ -189,7 +192,7 @@ import { ToastComponent } from '../../../shared/components/toast/toast.component
       transition: transform 0.3s ease;
     }
     .sidebar-header {
-      padding: 1.5rem;
+      padding: 1.6rem 1.4rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -229,31 +232,32 @@ import { ToastComponent } from '../../../shared/components/toast/toast.component
     /* Sidebar Nav */
     .sidebar-nav {
       flex: 1;
-      padding: 1.5rem 1rem;
+      padding: 1.4rem .9rem;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.35rem;
       overflow-y: auto;
     }
     .sidebar-nav a {
       display: flex;
       align-items: center;
       gap: 0.85rem;
-      padding: 0.75rem 1rem;
-      border-radius: var(--radius-md);
-      font-size: 0.9375rem;
+      padding: 0.75rem .9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--text-secondary);
-      transition: all var(--transition-fast);
+      transition: color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
     }
     .sidebar-nav a:hover {
       background: var(--bg-surface-soft);
-      color: var(--text-primary);
+      color: var(--brand-red);
+      transform: translateX(2px);
     }
     .sidebar-nav a.active {
-      background: var(--brand-red);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px var(--brand-red-glow);
+      background: var(--brand-red-light);
+      color: var(--brand-red);
+      box-shadow: inset 3px 0 0 var(--brand-red);
     }
 
     /* Sidebar Footer */
@@ -293,10 +297,10 @@ import { ToastComponent } from '../../../shared/components/toast/toast.component
       min-width: 0;
     }
     .owner-top-bar {
-      height: 4.5rem;
+      min-height: 4.5rem;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 0 2rem;
+      padding: 0 clamp(1.25rem, 3vw, 2.5rem);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -385,7 +389,10 @@ import { ToastComponent } from '../../../shared/components/toast/toast.component
     }
     .owner-main-content {
       flex: 1;
-      padding: 2.5rem;
+      width: 100%;
+      max-width: 1600px;
+      margin-inline: auto;
+      padding: clamp(1.25rem, 3vw, 2.75rem);
     }
 
     @media (max-width: 992px) {

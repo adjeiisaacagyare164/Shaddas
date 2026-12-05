@@ -5,11 +5,12 @@ import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { ShopService } from '../../../core/services/shop.service';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 
 @Component({
   selector: 'app-owner-login',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule],
+  imports: [CommonModule, RouterModule, FormsModule, IconComponent],
   template: `
     <div class="login-page">
       <aside class="login-visual" aria-label="Shaddas brand">
@@ -31,7 +32,7 @@ import { ShopService } from '../../../core/services/shop.service';
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
             SECURE OWNER ACCESS
           </span>
-          <a routerLink="/" class="store-link">Back to storefront <span aria-hidden="true">↗</span></a>
+          <a routerLink="/" class="store-link">Back to storefront <app-icon name="arrow-up-right" [size]="15"></app-icon></a>
         </div>
 
         <section class="login-content" aria-labelledby="login-title">

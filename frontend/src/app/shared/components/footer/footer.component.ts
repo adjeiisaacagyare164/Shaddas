@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ShopService } from '../../../core/services/shop.service';
 import { CartService } from '../../../core/services/cart.service';
+import { IconComponent } from '../icon/icon.component';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, IconComponent],
   template: `
     <footer class="site-footer">
       <section class="footer-cta-banner">
@@ -33,7 +34,7 @@ import { CartService } from '../../../core/services/cart.service';
               <img src="/shaddas-logo.svg" alt="Shaddas Incorporated" class="footer-brand-image">
             </a>
             <p class="brand-intro">{{ shopService.shopInfo().description }}</p>
-            <div class="currency-badge"><span>🇬🇭</span><span>All prices in Ghana Cedis (GH₵)</span></div>
+            <div class="currency-badge"><app-icon name="ghana" [size]="20"></app-icon><span>All prices in Ghana Cedis (GH₵)</span></div>
           </div>
 
           <div class="footer-col">
@@ -49,10 +50,10 @@ import { CartService } from '../../../core/services/cart.service';
           <div class="footer-col">
             <h4 class="col-heading">Store Contact</h4>
             <ul class="contact-list">
-              <li><span>📍</span><span>{{ shopService.shopInfo().location }}</span></li>
-              <li><span>📱</span><a [href]="'tel:' + shopService.shopInfo().phone">{{ shopService.shopInfo().phone }}</a></li>
-              <li><span>✉️</span><a [href]="'mailto:' + shopService.shopInfo().email">{{ shopService.shopInfo().email }}</a></li>
-              <li><span>💬</span><a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">{{ shopService.shopInfo().whatsapp_number }}</a></li>
+              <li><app-icon name="pin" [size]="17"></app-icon><span>{{ shopService.shopInfo().location }}</span></li>
+              <li><app-icon name="phone" [size]="17"></app-icon><a [href]="'tel:' + shopService.shopInfo().phone">{{ shopService.shopInfo().phone }}</a></li>
+              <li><app-icon name="mail" [size]="17"></app-icon><a [href]="'mailto:' + shopService.shopInfo().email">{{ shopService.shopInfo().email }}</a></li>
+              <li><app-icon name="chat" [size]="17"></app-icon><a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">{{ shopService.shopInfo().whatsapp_number }}</a></li>
             </ul>
           </div>
 

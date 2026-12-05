@@ -9,11 +9,12 @@ import { Product } from '../../../core/models/product.model';
 import { CurrencyGhsPipe } from '../../../shared/pipes/currency-ghs.pipe';
 import { ProductCardComponent } from '../../../shared/components/product-card/product-card.component';
 import { LoadingSpinnerComponent } from '../../../shared/components/loading-spinner/loading-spinner.component';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 
 @Component({
   selector: 'app-product-detail',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, CurrencyGhsPipe, ProductCardComponent, LoadingSpinnerComponent],
+  imports: [CommonModule, RouterModule, FormsModule, CurrencyGhsPipe, ProductCardComponent, LoadingSpinnerComponent, IconComponent],
   template: `
     <div class="product-detail-page animate-fade-in">
       
@@ -25,7 +26,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
       <!-- NOT FOUND STATE -->
       <div class="container not-found-wrapper" *ngIf="!loading() && !product()">
         <div class="card not-found-card">
-          <div class="not-found-icon">🔍</div>
+          <div class="not-found-icon"><app-icon name="search" [size]="42"></app-icon></div>
           <h2>Product Not Found</h2>
           <p>The product you are looking for is currently unavailable or has been removed.</p>
           <a routerLink="/shop" class="btn btn-primary">Return to Shop</a>
@@ -140,15 +141,15 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
               <!-- Guarantee points -->
               <div class="purchase-guarantees">
                 <div class="guarantee-item">
-                  <span class="guarantee-icon">⚡</span>
+                  <span class="guarantee-icon"><app-icon name="bolt" [size]="18"></app-icon></span>
                   <span>Instant response on WhatsApp</span>
                 </div>
                 <div class="guarantee-item">
-                  <span class="guarantee-icon">📍</span>
+                  <span class="guarantee-icon"><app-icon name="pin" [size]="18"></app-icon></span>
                   <span>Dispatch from {{ shopService.shopInfo().location }}</span>
                 </div>
                 <div class="guarantee-item">
-                  <span class="guarantee-icon">🛡️</span>
+                  <span class="guarantee-icon"><app-icon name="shield-check" [size]="18"></app-icon></span>
                   <span>Pay upon order arrangement with owner</span>
                 </div>
               </div>
@@ -161,7 +162,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
                 <div class="logo-mark sm">S</div>
                 <div>
                   <h4>{{ shopService.shopInfo().name }}</h4>
-                  <span class="location-text">📍 {{ shopService.shopInfo().location }}</span>
+                  <span class="location-text"><app-icon name="pin" [size]="15"></app-icon> {{ shopService.shopInfo().location }}</span>
                 </div>
               </div>
               <p class="widget-desc">

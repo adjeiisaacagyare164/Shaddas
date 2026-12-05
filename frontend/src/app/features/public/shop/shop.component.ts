@@ -7,11 +7,12 @@ import { Product } from '../../../core/models/product.model';
 import { Category } from '../../../core/models/category.model';
 import { ProductCardComponent } from '../../../shared/components/product-card/product-card.component';
 import { LoadingSpinnerComponent } from '../../../shared/components/loading-spinner/loading-spinner.component';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 
 @Component({
   selector: 'app-shop',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, ProductCardComponent, LoadingSpinnerComponent],
+  imports: [CommonModule, RouterModule, FormsModule, ProductCardComponent, LoadingSpinnerComponent, IconComponent],
   template: `
     <div class="shop-page animate-fade-in">
       
@@ -108,7 +109,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
 
         <!-- EMPTY STATE -->
         <div class="empty-state card" *ngIf="!loading() && products().length === 0">
-          <div class="empty-icon">🛍️</div>
+          <div class="empty-icon"><app-icon name="bag" [size]="42"></app-icon></div>
           <h3>No products found</h3>
           <p>We couldn't find any items matching your current search or filter criteria.</p>
           <button type="button" class="btn btn-primary" (click)="resetFilters()">

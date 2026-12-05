@@ -9,11 +9,12 @@ import { Product } from '../../../core/models/product.model';
 import { Category } from '../../../core/models/category.model';
 import { ProductCardComponent } from '../../../shared/components/product-card/product-card.component';
 import { LoadingSpinnerComponent } from '../../../shared/components/loading-spinner/loading-spinner.component';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterModule, ProductCardComponent, LoadingSpinnerComponent],
+  imports: [CommonModule, RouterModule, ProductCardComponent, LoadingSpinnerComponent, IconComponent],
   template: `
     <div class="home-page animate-fade-in">
       
@@ -79,7 +80,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
                 class="hero-main-img"
               >
               <div class="floating-badge">
-                <div class="badge-icon">🇬🇭</div>
+                <div class="badge-icon"><app-icon name="ghana" [size]="26"></app-icon></div>
                 <div class="badge-info">
                   <strong>Accra, Ghana</strong>
                   <span>Nationwide Dispatch</span>
@@ -94,28 +95,28 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
       <section class="trust-bar">
         <div class="container trust-grid">
           <div class="trust-card">
-            <div class="trust-icon">💬</div>
+            <div class="trust-icon"><app-icon name="chat" [size]="22"></app-icon></div>
             <div>
               <h4>Direct Owner Chat</h4>
               <p>Place orders or ask sizing questions directly on WhatsApp</p>
             </div>
           </div>
           <div class="trust-card">
-            <div class="trust-icon">🚚</div>
+            <div class="trust-icon"><app-icon name="truck" [size]="22"></app-icon></div>
             <div>
               <h4>Nationwide Delivery</h4>
               <p>Reliable dispatch to Accra, Kumasi, Takoradi & beyond</p>
             </div>
           </div>
           <div class="trust-card">
-            <div class="trust-icon">✨</div>
+            <div class="trust-icon"><app-icon name="sparkles" [size]="22"></app-icon></div>
             <div>
               <h4>Premium Selection</h4>
               <p>Hand-curated apparel, bags, sneakers, and accessories</p>
             </div>
           </div>
           <div class="trust-card">
-            <div class="trust-icon">🤝</div>
+            <div class="trust-icon"><app-icon name="check" [size]="22"></app-icon></div>
             <div>
               <h4>Easy WhatsApp Checkout</h4>
               <p>No card required online — confirm terms directly with owner</p>
@@ -262,33 +263,36 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
   `,
   styles: [`
     .hero-section {
-      background: linear-gradient(180deg, var(--bg-surface-soft) 0%, var(--bg-body) 100%);
-      padding: 4.5rem 0 5rem;
+      background:
+        radial-gradient(ellipse at 82% 18%, rgba(156, 112, 66, 0.13), transparent 34%),
+        linear-gradient(135deg, var(--bg-surface-soft) 0%, var(--bg-body) 68%);
+      padding: clamp(3.5rem, 7vw, 6.5rem) 0;
       border-bottom: 1px solid var(--border-subtle);
       position: relative;
       overflow: hidden;
     }
     .hero-container {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
       align-items: center;
-      gap: 3.5rem;
+      gap: clamp(2.5rem, 6vw, 5.5rem);
     }
     .hero-text-content {
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
+      gap: 1.35rem;
     }
     .hero-title {
-      font-size: 3.25rem;
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
+      max-width: 13ch;
+      font-size: clamp(3rem, 5.4vw, 5.1rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.045em;
       color: var(--text-primary);
     }
     .hero-description {
-      font-size: 1.125rem;
-      line-height: 1.65;
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+      line-height: 1.75;
       color: var(--text-secondary);
       max-width: 540px;
     }
@@ -328,11 +332,20 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
     }
     .hero-image-card {
       position: relative;
-      border-radius: var(--radius-xl);
+      border-radius: 48% 48% var(--radius-xl) var(--radius-xl) / 34% 34% var(--radius-xl) var(--radius-xl);
       overflow: hidden;
       box-shadow: var(--shadow-xl);
       border: 1px solid var(--border-subtle);
       aspect-ratio: 4/4.5;
+      background: var(--bg-surface-cream);
+    }
+    .hero-image-card::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: inherit;
+      pointer-events: none;
     }
     .hero-main-img {
       width: 100%;
@@ -343,10 +356,10 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
       position: absolute;
       bottom: 1.5rem;
       left: 1.5rem;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 254, 250, 0.94);
       backdrop-filter: blur(12px);
       padding: 0.75rem 1.25rem;
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       display: flex;
       align-items: center;
       gap: 0.75rem;
@@ -583,7 +596,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
         grid-template-columns: 1fr 1fr;
       }
       .hero-title {
-        font-size: 2.5rem;
+        font-size: clamp(2.8rem, 7vw, 4rem);
       }
     }
 
@@ -592,8 +605,9 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
         grid-template-columns: 1fr;
       }
       .hero-title {
-        font-size: 2rem;
+        font-size: clamp(2.45rem, 11vw, 3.2rem);
       }
+      .hero-image-card { max-height: 430px; }
       .section {
         padding: 3.5rem 0;
       }

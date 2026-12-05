@@ -5,11 +5,12 @@ import { ProductService, DashboardStatsResponse } from '../../../core/services/p
 import { ShopService } from '../../../core/services/shop.service';
 import { CurrencyGhsPipe } from '../../../shared/pipes/currency-ghs.pipe';
 import { LoadingSpinnerComponent } from '../../../shared/components/loading-spinner/loading-spinner.component';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 
 @Component({
   selector: 'app-owner-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterModule, CurrencyGhsPipe, LoadingSpinnerComponent],
+  imports: [CommonModule, RouterModule, CurrencyGhsPipe, LoadingSpinnerComponent, IconComponent],
   template: `
     <div class="owner-dashboard animate-fade-in">
       
@@ -51,7 +52,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
         <div class="card stat-card">
           <div class="stat-top">
             <span class="stat-label">Total Catalog Products</span>
-            <span class="stat-icon-pill">📦</span>
+            <span class="stat-icon-pill"><app-icon name="package" [size]="20"></app-icon></span>
           </div>
           <div class="stat-value">{{ data()?.stats?.total_products || 0 }}</div>
           <div class="stat-footer">
@@ -63,7 +64,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
         <div class="card stat-card stat-published">
           <div class="stat-top">
             <span class="stat-label">Published (Live Online)</span>
-            <span class="stat-icon-pill green">✨</span>
+            <span class="stat-icon-pill green"><app-icon name="sparkles" [size]="20"></app-icon></span>
           </div>
           <div class="stat-value">{{ data()?.stats?.published_products || 0 }}</div>
           <div class="stat-footer">
@@ -75,7 +76,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
         <div class="card stat-card">
           <div class="stat-top">
             <span class="stat-label">Hidden / Drafts</span>
-            <span class="stat-icon-pill amber">🔒</span>
+            <span class="stat-icon-pill amber"><app-icon name="lock" [size]="20"></app-icon></span>
           </div>
           <div class="stat-value">{{ (data()?.stats?.hidden_products || 0) + (data()?.stats?.draft_products || 0) }}</div>
           <div class="stat-footer">
@@ -87,7 +88,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
         <div class="card stat-card">
           <div class="stat-top">
             <span class="stat-label">Categories</span>
-            <span class="stat-icon-pill">🏷️</span>
+            <span class="stat-icon-pill"><app-icon name="tag" [size]="20"></app-icon></span>
           </div>
           <div class="stat-value">{{ data()?.stats?.total_categories || 0 }}</div>
           <div class="stat-footer">
@@ -100,7 +101,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
       <!-- QUICK SHORTCUTS ROW -->
       <div class="shortcuts-row" *ngIf="!loading()">
         <a routerLink="/owner/products" [queryParams]="{action: 'new'}" class="card shortcut-card">
-          <div class="shortcut-icon red">➕</div>
+          <div class="shortcut-icon red"><app-icon name="plus" [size]="20"></app-icon></div>
           <div class="shortcut-info">
             <h4>Add New Product</h4>
             <p>Upload photos, set GH₵ price, availability & publish</p>
@@ -108,7 +109,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
         </a>
 
         <a routerLink="/owner/categories" class="card shortcut-card">
-          <div class="shortcut-icon amber">🏷️</div>
+          <div class="shortcut-icon amber"><app-icon name="tag" [size]="20"></app-icon></div>
           <div class="shortcut-info">
             <h4>Manage Categories</h4>
             <p>Organize footwear, bags, apparel & collections</p>
@@ -116,7 +117,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
         </a>
 
         <a routerLink="/owner/website" class="card shortcut-card">
-          <div class="shortcut-icon purple">🎨</div>
+          <div class="shortcut-icon purple"><app-icon name="palette" [size]="20"></app-icon></div>
           <div class="shortcut-info">
             <h4>Customize Website CMS</h4>
             <p>Edit homepage hero text, about story & banner</p>
@@ -124,7 +125,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
         </a>
 
         <a routerLink="/owner/settings" class="card shortcut-card">
-          <div class="shortcut-icon green">⚙️</div>
+          <div class="shortcut-icon green"><app-icon name="settings" [size]="20"></app-icon></div>
           <div class="shortcut-info">
             <h4>Shop Settings</h4>
             <p>Change WhatsApp number, store location & email</p>
@@ -212,7 +213,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
     .owner-dashboard {
       display: flex;
       flex-direction: column;
-      gap: 2rem;
+      gap: 1.65rem;
     }
     .dashboard-header {
       display: flex;
@@ -222,7 +223,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
       gap: 1.5rem;
     }
     .page-title {
-      font-size: 2.25rem;
+      font-size: clamp(2rem, 3vw, 2.65rem);
       margin: 0.25rem 0;
     }
     .page-subtitle {
@@ -276,10 +277,11 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
       gap: 1.5rem;
     }
     .stat-card {
-      padding: 1.5rem;
+      padding: 1.35rem;
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
+      background: linear-gradient(145deg, var(--bg-surface), var(--bg-surface-soft));
     }
     .stat-top {
       display: flex;
@@ -298,8 +300,8 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
     }
     .stat-value {
       font-family: var(--font-heading);
-      font-size: 2.25rem;
-      font-weight: 800;
+      font-size: 2.55rem;
+      font-weight: 600;
       color: var(--text-primary);
     }
     .stat-footer {
@@ -380,6 +382,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
       letter-spacing: 0.05em;
       color: var(--text-muted);
       border-bottom: 1.5px solid var(--border-subtle);
+      background: var(--bg-surface-soft);
     }
     .owner-table td {
       padding: 1rem;
@@ -387,6 +390,8 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
       border-bottom: 1px solid var(--border-subtle);
       vertical-align: middle;
     }
+    .owner-table tbody tr { transition: background var(--transition-fast); }
+    .owner-table tbody tr:hover { background: var(--bg-surface-soft); }
     .table-product-cell {
       display: flex;
       align-items: center;

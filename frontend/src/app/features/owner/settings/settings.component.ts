@@ -6,11 +6,12 @@ import { ToastService } from '../../../core/services/toast.service';
 import { CartService } from '../../../core/services/cart.service';
 import { Shop } from '../../../core/models/shop.model';
 import { LoadingSpinnerComponent } from '../../../shared/components/loading-spinner/loading-spinner.component';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 
 @Component({
   selector: 'app-owner-settings',
   standalone: true,
-  imports: [CommonModule, FormsModule, LoadingSpinnerComponent],
+  imports: [CommonModule, FormsModule, LoadingSpinnerComponent, IconComponent],
   template: `
     <div class="owner-settings-page animate-fade-in">
       
@@ -171,7 +172,7 @@ import { LoadingSpinnerComponent } from '../../../shared/components/loading-spin
           <!-- Currency Section (Informational) -->
           <div class="currency-info-box">
             <div class="currency-left">
-              <span class="flag">🇬🇭</span>
+              <span class="flag"><app-icon name="ghana" [size]="28"></app-icon></span>
               <div>
                 <strong>Currency: Ghana Cedis (GH₵)</strong>
                 <p>All product listings, cart subtotals, and WhatsApp messages use Ghana Cedis formatting.</p>

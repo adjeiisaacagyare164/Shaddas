@@ -87,17 +87,17 @@ import { AuthService } from '../../../core/services/auth.service';
     </header>
   `,
   styles: [`
-    .navbar-sticky { position: sticky; top: 0; z-index: 1000; background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle); box-shadow: 0 4px 20px rgba(24,24,27,.035); }
-    .announcement-bar { background: #191719; color: #fff; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: .42rem 0; }
+    .navbar-sticky { position: sticky; top: 0; z-index: 1000; background: var(--bg-surface); border-bottom: 1px solid var(--border-subtle); box-shadow: 0 8px 30px rgba(47,35,29,.055); }
+    .announcement-bar { background: #302321; color: #fff; font-size: .68rem; font-weight: 600; letter-spacing: .055em; text-transform: uppercase; padding: .48rem 0; }
     .announcement-content { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
     .top-wa-link { display:inline-flex; align-items:center; gap:.45rem; color:#fff; opacity:.9; }
     .top-wa-link:hover { opacity:1; }
     .announcement-dot { width:7px; height:7px; border-radius:50%; background:#40b978; }
-    .nav-container { display:flex; align-items:center; justify-content:space-between; height:5rem; gap:1.15rem; }
+    .nav-container { display:flex; align-items:center; justify-content:space-between; height:4.8rem; gap:1.15rem; }
     .brand-logo { display:flex; align-items:center; flex:0 0 auto; }
-    .brand-logo-image { width: min(220px, 20vw); height: 66px; object-fit:contain; object-position:left center; }
+    .brand-logo-image { width: min(205px, 20vw); height: 62px; object-fit:contain; object-position:left center; }
     .nav-links { display:flex; align-items:center; gap:clamp(1rem, 2vw, 1.8rem); }
-    .nav-links a { font-size:.78rem; font-weight:800; letter-spacing:.08em; color:var(--text-secondary); position:relative; padding:.45rem 0; text-transform:uppercase; }
+    .nav-links a { font-size:.84rem; font-weight:600; letter-spacing:.01em; color:var(--text-secondary); position:relative; padding:.45rem 0; }
     .nav-links a:hover,.nav-links a.active { color:var(--brand-red); }
     .nav-links a.active::after { content:''; position:absolute; left:0; right:0; bottom:-.45rem; height:2px; background:var(--brand-red); }
     .nav-search { flex:1; max-width:280px; min-width:150px; }
@@ -114,7 +114,7 @@ import { AuthService } from '../../../core/services/auth.service';
       .nav-links,.nav-search,.owner-btn { display:none; }
       .mobile-toggle-btn { display:flex; align-items:center; justify-content:center; padding:.5rem; color:var(--text-primary); }
       .brand-logo-image { width:200px; height:62px; }
-      .mobile-drawer { display:flex; flex-direction:column; padding:1rem 1.25rem 1.35rem; border-top:1px solid var(--border-subtle); background:var(--bg-surface); gap:1rem; animation:fadeIn .2s ease-out; }
+      .mobile-drawer { display:flex; flex-direction:column; padding:1rem 1.25rem 1.35rem; border-top:1px solid var(--border-subtle); background:var(--bg-surface); box-shadow:var(--shadow-md); gap:1rem; animation:fadeIn .2s ease-out; }
       .mobile-nav-links { display:flex; flex-direction:column; gap:.2rem; }
       .mobile-nav-links a { font-size:.95rem; font-weight:700; padding:.65rem 0; border-bottom:1px solid var(--border-subtle); }
       .mobile-nav-links .mobile-wa-cta { color:var(--whatsapp-green); }
@@ -122,8 +122,8 @@ import { AuthService } from '../../../core/services/auth.service';
       .top-wa-link { display:none; }
     }
     @media (max-width: 480px) {
-      .nav-container { height:4.35rem; gap:.25rem; }
-      .brand-logo-image { width:164px; height:56px; }
+      .nav-container { height:4.25rem; gap:.25rem; }
+      .brand-logo-image { width:154px; height:54px; }
       .nav-actions { gap:.35rem; }
       .action-btn { width:2.35rem; height:2.35rem; }
       .announcement-bar { font-size:.62rem; letter-spacing:.035em; }

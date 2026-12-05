@@ -6,11 +6,12 @@ import { CartService } from '../../../core/services/cart.service';
 import { ShopService } from '../../../core/services/shop.service';
 import { CustomerOrderInfo } from '../../../core/models/cart.model';
 import { CurrencyGhsPipe } from '../../../shared/pipes/currency-ghs.pipe';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, CurrencyGhsPipe],
+  imports: [CommonModule, RouterModule, FormsModule, CurrencyGhsPipe, IconComponent],
   template: `
     <div class="cart-page animate-fade-in">
       
@@ -31,7 +32,7 @@ import { CurrencyGhsPipe } from '../../../shared/pipes/currency-ghs.pipe';
         
         <!-- EMPTY CART STATE -->
         <div class="empty-cart card" *ngIf="cartService.items().length === 0">
-          <div class="empty-icon">🛍️</div>
+          <div class="empty-icon"><app-icon name="bag" [size]="42"></app-icon></div>
           <h2>Your order cart is empty</h2>
           <p>Browse our curated collections and add your desired products to place an order via WhatsApp.</p>
           <a routerLink="/shop" class="btn btn-primary btn-lg">
@@ -185,7 +186,7 @@ import { CurrencyGhsPipe } from '../../../shared/pipes/currency-ghs.pipe';
                     <span class="price-tag total-price">{{ cartService.total() | currencyGhs }}</span>
                   </div>
                   <div class="currency-disclaimer">
-                    <span>🇬🇭 All pricing is in Ghana Cedis (GH₵). Delivery fee arranged with shop owner.</span>
+                    <span><app-icon name="ghana" [size]="20"></app-icon> All pricing is in Ghana Cedis (GH₵). Delivery fee arranged with shop owner.</span>
                   </div>
                 </div>
 

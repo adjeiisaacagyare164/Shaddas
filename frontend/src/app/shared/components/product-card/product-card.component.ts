@@ -56,22 +56,22 @@ import { CurrencyGhsPipe } from '../../pipes/currency-ghs.pipe';
       display: flex;
       flex-direction: column;
       height: 100%;
-      background: linear-gradient(180deg, #ffffff 0%, #fffaf8 100%);
-      border: 1px solid rgba(17, 24, 39, 0.08);
-      border-radius: 1.4rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
       overflow: hidden;
       transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .product-card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 22px 50px -18px rgba(17, 24, 39, 0.18);
-      border-color: rgba(185, 28, 28, 0.18);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-strong);
     }
     .image-wrapper {
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 5;
-      background: #f6f3f1;
+      background: var(--bg-surface-cream);
       overflow: hidden;
       cursor: pointer;
     }
@@ -129,7 +129,7 @@ import { CurrencyGhsPipe } from '../../pipes/currency-ghs.pipe';
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #6b7280;
+      color: var(--text-muted);
     }
     .product-title {
       font-size: 1.05rem;

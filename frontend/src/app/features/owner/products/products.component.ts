@@ -10,11 +10,12 @@ import { MediaService } from '../../../core/services/media.service';
 import { CurrencyGhsPipe } from '../../../shared/pipes/currency-ghs.pipe';
 import { LoadingSpinnerComponent } from '../../../shared/components/loading-spinner/loading-spinner.component';
 import { ConfirmModalComponent } from '../../../shared/components/confirm-modal/confirm-modal.component';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 
 @Component({
   selector: 'app-owner-products',
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, CurrencyGhsPipe, LoadingSpinnerComponent, ConfirmModalComponent],
+  imports: [CommonModule, RouterModule, FormsModule, CurrencyGhsPipe, LoadingSpinnerComponent, ConfirmModalComponent, IconComponent],
   template: `
     <div class="owner-products-page animate-fade-in">
       
@@ -143,7 +144,7 @@ import { ConfirmModalComponent } from '../../../shared/components/confirm-modal/
 
                 <!-- Featured -->
                 <td>
-                  <span *ngIf="p.is_featured" class="badge badge-red">★ Featured</span>
+                  <span *ngIf="p.is_featured" class="badge badge-red"><app-icon name="star" [size]="14"></app-icon> Featured</span>
                   <span *ngIf="!p.is_featured" class="text-muted text-sm">—</span>
                 </td>
 
@@ -187,7 +188,7 @@ import { ConfirmModalComponent } from '../../../shared/components/confirm-modal/
 
         <!-- Empty Products List -->
         <div class="empty-state" *ngIf="products().length === 0">
-          <div class="empty-icon">📦</div>
+          <div class="empty-icon"><app-icon name="package" [size]="42"></app-icon></div>
           <h3>No products match your filter</h3>
           <p>Try clearing your search query or creating a new product.</p>
           <button type="button" class="btn btn-primary btn-sm" (click)="openAddModal()">
